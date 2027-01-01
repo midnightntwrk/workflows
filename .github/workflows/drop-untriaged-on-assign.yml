@@ -4,6 +4,8 @@ name: Drop status:untriaged on assign (reusable)
 # Consumer dispatcher declares `on: issues: [assigned, labeled]` and
 # `permissions: { issues: write }`, then calls this workflow via `uses:`.
 
+permissions: {}
+
 on:
   workflow_call:
 
@@ -11,8 +13,10 @@ jobs:
   drop-untriaged:
     name: Remove status:untriaged from assigned issues
     runs-on: ubuntu-24.04
-    # No `permissions:` block — reusable workflows inherit the consumer's,
-    # which is the intended boundary for "what can this do in my repo".
+    # Declared as a cap; the effective grant is still the intersection with
+    # the consumer's permissions block, which stays the repo-side boundary.
+    permissions:
+      issues: write
     steps:
       - name: Remove status:untriaged if an assignee is present
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

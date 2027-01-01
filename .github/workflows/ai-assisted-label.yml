@@ -13,8 +13,10 @@ name: Label AI-assisted PRs (reusable)
 #
 # Does NOT create the label: labels are IaC-managed (canonical set on both orgs),
 # so if a repo somehow lacks `bot:ai-assisted` this logs and skips rather than
-# auto-creating it. The consumer dispatcher supplies `contents: read` +
-# `pull-requests: write`; this reusable inherits the consumer's permissions.
+# auto-creating it. The job declares the `contents: read` +
+# `pull-requests: write` it needs; the consumer's grant remains the ceiling.
+
+permissions: {}
 
 on:
   workflow_call:
@@ -23,6 +25,9 @@ jobs:
   label:
     name: Apply bot:ai-assisted when an AI signature is present
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - name: Detect AI signature and label
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

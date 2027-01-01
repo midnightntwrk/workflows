@@ -8,6 +8,8 @@ name: PR → set linked issue In Progress (reusable)
 # Requires `secrets.PROJECT_TOKEN` to be a PAT with `project` scope, or an App
 # installation token with Projects write.
 
+permissions: {}
+
 on:
   workflow_call:
     inputs:

@@ -10,6 +10,8 @@ name: Default labels on issue open (reusable)
 # `permissions: { issues: write }`, then calls this workflow via `uses:`. The
 # consumer's permissions block is the ceiling — this workflow cannot escalate.
 
+permissions: {}
+
 on:
   workflow_call:
 
@@ -17,9 +19,10 @@ jobs:
   apply:
     name: Stamp status:untriaged if no status label present
     runs-on: ubuntu-24.04
-    # We deliberately do NOT redeclare `permissions:` here. Reusable workflows
-    # inherit the consumer's permissions block, which is what we want — the
-    # consumer is the boundary for "what can this workflow do in my repo".
+    # Declared as a cap; the effective grant is still the intersection with
+    # the consumer's permissions block, which stays the repo-side boundary.
+    permissions:
+      issues: write
     steps:
       - name: Stamp default labels
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0

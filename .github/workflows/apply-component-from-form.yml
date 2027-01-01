@@ -13,6 +13,8 @@ name: Apply component labels from form (reusable)
 # Consumer dispatcher triggers on `issues: [opened, edited]` and supplies the
 # `issues: write` permission ceiling.
 
+permissions: {}
+
 on:
   workflow_call:
 
@@ -20,6 +22,8 @@ jobs:
   apply:
     name: Apply component labels from form dropdown
     runs-on: ubuntu-24.04
+    permissions:
+      issues: write
     steps:
       - name: Read form answer and add component labels
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
