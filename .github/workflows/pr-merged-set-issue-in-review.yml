@@ -8,6 +8,8 @@ name: PR merged → set linked issue In Review (reusable)
 # `if: github.event.pull_request.merged == true` so close-without-merge is
 # ignored.
 
+permissions: {}
+
 on:
   workflow_call:
     inputs:
